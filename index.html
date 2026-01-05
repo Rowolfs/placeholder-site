@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Заглушка</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <main class="scene">
+    <header class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="text">
+        <div class="top">FAMILY BUSINESS</div>
+        <div class="bottom">NO QUESTIONS ASKED</div>
+      </div>
+    </header>
+
+    <section class="card" role="region" aria-label="Сообщение">
+      <p class="small">00:00 • Подворотня Интернета • Шум дождя пакетов из байтов</p>
+      <h1>Ты зашёл на ещё одну заглушку в интернете</h1>
+      <p class="subtitle">Ничего личного. Просто страница на время, пока “дела” не закончены.</p>
+
+      <div class="divider"></div>
+
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/">Вернуться в Google</a>
+        <button class="btn ghost" id="whisper" type="button">Шёпот</button>
+      </div>
+
+      <p class="hint">Подсказка: нажми «Шёпот».</p>
+    </section>
+
+    <footer class="footer">
+      <span>© Somewhere in the city</span>
+      <span class="dot">•</span>
+      <span class="mono">/placeholder</span>
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById('whisper');
+    const lines = [
+      'Может тут что нибудь будет?',
+      'Заглушка — тоже прикрытие.',
+      'Вернёшься позже — будет готово.'
+    ];
+    btn?.addEventListener('click', () => {
+      const msg = lines[Math.floor(Math.random() * lines.length)];
+      alert(msg);
+    });
+  </script>
+</body>
+</html>

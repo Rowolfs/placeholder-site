@@ -1,0 +1,186 @@
+:root{
+  --bg:#07070a;
+  --bg2:#0d0e14;
+  --ink:#e9e6df;
+  --muted:#b9b2a8;
+  --red:#c51f2d;
+  --red2:#7f0f18;
+  --line:rgba(255,255,255,.08);
+  --shadow:rgba(0,0,0,.55);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 800px at 20% 10%, #141524 0%, rgba(20,21,36,0) 55%),
+    radial-gradient(900px 700px at 90% 25%, rgba(197,31,45,.25) 0%, rgba(197,31,45,0) 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  overflow:hidden;
+}
+
+/* киношная “пыль/плёнка” */
+.grain{
+  position:fixed;
+  inset:-20%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  opacity:.12;
+  mix-blend-mode:overlay;
+  pointer-events:none;
+  transform:rotate(2deg);
+}
+
+.vignette{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background: radial-gradient(circle at 50% 40%, rgba(0,0,0,0) 35%, rgba(0,0,0,.65) 100%);
+}
+
+.scene{
+  min-height:100%;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  gap:28px;
+  padding:28px;
+  place-items:center;
+}
+
+.brand{
+  width:min(860px, 96vw);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  opacity:.92;
+}
+
+.brand .mark{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:
+    linear-gradient(180deg, rgba(197,31,45,.95), rgba(127,15,24,.95));
+  box-shadow:0 12px 30px rgba(197,31,45,.18);
+  position:relative;
+}
+.brand .mark::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.brand .text .top{
+  letter-spacing:.18em;
+  font-size:11px;
+  color:var(--muted);
+}
+.brand .text .bottom{
+  letter-spacing:.12em;
+  font-size:12px;
+  opacity:.85;
+}
+
+.card{
+  width:min(860px, 96vw);
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 26px 22px;
+  box-shadow: 0 20px 60px var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(600px 220px at 20% 0%, rgba(197,31,45,.18), rgba(197,31,45,0) 60%),
+    radial-gradient(520px 240px at 90% 20%, rgba(255,255,255,.06), rgba(255,255,255,0) 60%);
+  pointer-events:none;
+}
+
+.small{
+  margin:0 0 10px;
+  font-family:var(--mono);
+  color:rgba(233,230,223,.7);
+  font-size:12px;
+}
+
+h1{
+  margin:0 0 10px;
+  font-size:clamp(26px, 3.6vw, 40px);
+  line-height:1.08;
+  letter-spacing:.01em;
+  text-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+
+.subtitle{
+  margin:0;
+  color:rgba(233,230,223,.78);
+  font-size:15px;
+  max-width:70ch;
+}
+
+.divider{
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  margin:18px 0;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  border-radius:12px;
+  text-decoration:none;
+  color:var(--ink);
+  background: linear-gradient(180deg, rgba(197,31,45,.95), rgba(127,15,24,.95));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 35px rgba(197,31,45,.18);
+  transition: transform .12s ease, filter .12s ease;
+  cursor:pointer;
+}
+
+.btn:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+.btn:active{ transform: translateY(0); }
+
+.btn.ghost{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow:none;
+}
+
+.hint{
+  margin:14px 0 0;
+  color:rgba(233,230,223,.65);
+  font-size:12px;
+  font-family:var(--mono);
+}
+
+.footer{
+  width:min(860px, 96vw);
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  color:rgba(233,230,223,.55);
+  font-size:12px;
+}
+.footer .mono{ font-family:var(--mono); }
+.footer .dot{ opacity:.35; }
