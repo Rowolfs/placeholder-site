@@ -1,6 +1,6 @@
-FROM node:latest
+FROM node:latest AS builder
 
-WORKDIR /app AS builder
+WORKDIR /app 
 
 COPY package*.json ./
 RUN npm install
